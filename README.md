@@ -18,11 +18,11 @@ In the November progress report, PM₂.₅ rose from 4.5 to 21.4 µg/m³ over th
 
 These figures describe **one holdout week, 1–7 September 2026**. They use the [archived November forecasts](results/november-2026/) at full precision and the observations shown in the presentation. Low readings make percentage errors sensitive to individual days. For example, the first day alone contributed about 29 percentage points to PM₂.₅ MAPE.
 
-The PM₂.₅ archive has nearly constant daily increments and no seasonal coefficients in its saved summary. The current script includes seasonality. The archive preserves the reported experiment separately so a new run cannot overwrite it. [See the model history and limitations](docs/research-notes.md).
+The PM₂.₅ archive has nearly constant daily increments and no seasonal coefficients in its saved summary. The current script includes seasonality. A [December refit](results/december-2026/) gave lower PM₂.₅ MAE and slightly higher RMSE for the same week. Both versions are preserved. [See the model history and limitations](docs/research-notes.md).
 
 ## Reproduce the comparison
 
-Run these commands from the repository root with Python 3.11. The evaluation and five checks use only the standard library and the included CSVs.
+Run these commands from the repository root with Python 3.11. The evaluation and six checks use only the standard library and the included CSVs.
 
 ```bash
 python scripts/evaluate.py
@@ -61,6 +61,7 @@ The [rainfall collector](scripts/collect_rainfall.py) extracts daily totals from
 | [models](models/) | Three pollutant-specific PyMC scripts |
 | [scripts](scripts/) | Rainfall extraction and seven-day forecast evaluation |
 | [results/november-2026](results/november-2026/) | Archived forecasts, observations, diagnostic tables and figures |
+| [results/december-2026](results/december-2026/) | Refit of all three scripts, forecasts, diagnostics and caveats |
 | [archive](archive/) | Earlier 90-day PM₁₀ experiment and seasonality notes |
 | [tests](tests/) | Reproducible checks of dates, missing observations and scoring |
 

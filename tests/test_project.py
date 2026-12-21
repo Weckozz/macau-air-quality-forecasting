@@ -52,6 +52,17 @@ class EvaluationTests(unittest.TestCase):
         for key, pair in load(ARCHIVE).items():
             self.assertEqual(tuple(round(x, 2) for x in metrics(*pair)), expected[key])
 
+    def test_december_refit_scores(self):
+        expected = {
+            "pm10": (6.06, 7.18, 31.00),
+            "pm25": (4.57, 5.84, 40.87),
+            "o3": (23.56, 28.88, 37.73),
+        }
+        pairs = load(ROOT / "results" / "december-2026")
+        self.assertEqual(set(pairs), set(expected))
+        for key, pair in pairs.items():
+            self.assertEqual(tuple(round(x, 2) for x in metrics(*pair)), expected[key])
+
     def test_zero_observation(self):
         self.assertEqual(metrics([0, 3], [1, 2]), (1, 1, None))
 
